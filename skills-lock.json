@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "design-md": {
+      "commit": "953d8f86cb1d19517afc93350e376b56778ee73e",
+      "computedHash": "b5cd94034bb0d1da309db669a754f149b8bcdf5585c281f522f28f258d4fd933",
+      "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::react-components": {
+      "commit": "953d8f86cb1d19517afc93350e376b56778ee73e",
+      "computedHash": "9d5ae4e896ea19c812638fd18ad9c8040ec1391eec57e02f20d1c623e57262c1",
+      "skillPath": "plugins/stitch-build/skills/react-components/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
