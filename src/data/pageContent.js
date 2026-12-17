@@ -27,15 +27,15 @@ export const pageContent = {
     subtitle: 'Discover the flavors of Myanmar, at our table or yours.',
     menuCard: {
       heading: 'Our Menu',
-      ctaLabel: 'View Full Menu',
-      imageAlt: 'Traditional Burmese dishes served at Burmese Harp',
-      imageAltPendingInspection: true,
+      ctaLabel: 'View Full Menu PDF',
+      imageAlt: 'Burmese Harp printed menu spread featuring classic Burmese noodle soups',
+      imageAltPendingInspection: false,
     },
     orderCard: {
       heading: 'Order Online',
       ctaLabel: 'Order Now',
-      imageAlt: 'Burmese Harp dishes prepared for online ordering',
-      imageAltPendingInspection: true,
+      imageAlt: 'Smartphone screen displaying Toast and Fantuan online ordering apps',
+      imageAltPendingInspection: false,
     },
   },
 
@@ -44,21 +44,20 @@ export const pageContent = {
     items: [
       {
         id: 'flavors',
-        // Exact embedded artwork transcription to be verified visually in Step 10.8.
-        alt: 'Decorative Burmese Harp culinary typography',
-        altVerificationPending: true,
+        alt: 'Authentic Burmese Flavors',
+        altVerificationPending: false,
         emphasized: false,
       },
       {
         id: 'menu',
-        alt: 'Decorative Burmese Harp menu typography',
-        altVerificationPending: true,
+        alt: 'Discover Your Favorites Menu',
+        altVerificationPending: false,
         emphasized: true,
       },
       {
         id: 'culture',
-        alt: 'Decorative Burmese Harp culture typography',
-        altVerificationPending: true,
+        alt: 'A Taste of Myanmar Culture',
+        altVerificationPending: false,
         emphasized: false,
       },
     ],
@@ -87,9 +86,9 @@ export const pageContent = {
     tagline:
       'A family-owned Burmese kitchen bringing the flavors, traditions, and warmth of Myanmar to Brooklyn.',
     columns: {
-      navigation: 'Navigation',
+      explore: 'Explore',
       openingHours: 'Opening Hours',
-      reachOut: 'Reach Out',
+      findUs: 'Find Us',
       addressLabel: 'Address',
       phoneLabel: 'Phone',
     },

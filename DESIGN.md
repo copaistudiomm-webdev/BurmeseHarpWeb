@@ -5,7 +5,7 @@
 **Approved Desktop Reference:** `Burmese Harp — Desktop` (Screen ID: `1492181418746080884`, Reference Viewport: `1280px`)  
 **Approved Mobile Reference:** `Burmese Harp — Mobile` (Screen ID: `db7b0d06a5f94efeb1cdfb32bceb1782`, Reference Viewport: `390px`)  
 **Target Implementation Stack:** React (plain JavaScript and JSX), Vite, Tailwind CSS v4 (CSS-first `@theme`), GitHub Pages-compatible static website architecture  
-**Document Status:** **Owner-Approved Visual Design System — Asset Preparation and Business Content Verification Pending**
+**Document Status:** **Implementation Version 1.0 Accepted by Project Owner (Step 10.15 Accepted with Known Limitations — Public Deployment Pending)**
 
 ---
 
@@ -277,7 +277,7 @@ The table below reconciles the Desktop reference (`Desktop/code.html`) with mobi
 | **Publication Logos** | Centered wrapping flex row (`gap-6`) | Centered wrapping flex row (`gap-10`) | Centered wrapping flex row (`gap-10 md:gap-16`) | Proportional heights (`object-contain`), never stretched, `flex-wrap` prevents narrow-screen overflow. |
 | **YouTube Videos** | 1-column stack (`gap-5`) | 2 columns at `md` (`gap-6`) | 2 columns (`gap-6 lg:gap-8`) | `aspect-video` (`16:9`) inside `#F5EFE6` bordered Warm Parchment Frame. |
 | **Customer Testimonials** | 1-column stack (`gap-10`) | 1-column centered (`max-w-xl`) until `lg` *(prevents cramped narrow columns at `768px`)* | 3 columns (`lg:grid-cols-3 gap-12 lg:gap-16`) | N/A (5-star rating + quote + attribution). |
-| **Footer Columns** | Brand block top → 2-col (`Navigation` / `Opening Hours`) → full-width `Reach Out` (2-col `Address` / `Phone`) + social icons | 2×2 grid (`md:grid-cols-2`) | 4-column grid (`lg:grid-cols-4 gap-8 lg:gap-12`) | N/A. |
+| **Footer Columns** | Brand block (`logo` + heading + tagline + outlined socials) top → 2-col (`Explore` / `Opening Hours`) → full-width `Find Us` (2-col `Address` + `Get Directions` / `Phone`) → full-width dynamic copyright bar | 2×2 grid (`md:grid-cols-2`: `Brand`, `Explore`, `Opening Hours`, `Find Us`) + copyright bar | 4-column grid (`lg:grid-cols-4 gap-8 xl:gap-12`: `Brand`, `Explore`, `Opening Hours`, `Find Us`) + copyright bar | N/A. |
 
 ---
 
@@ -285,26 +285,28 @@ The table below reconciles the Desktop reference (`Desktop/code.html`) with mobi
 
 All image URLs in the Stitch exports point to expiring external `https://lh3.googleusercontent.com/aida-public/...` addresses (which rendered as gray boxes in `screen.png`). **None of those external URLs may be used in production**, and **no original Burmese Harp logo, Burmese emblem, ornament, custom decorative typography, restaurant premises, or genuine food photography may be fabricated or replaced with AI-generated substitutes** (`AGENTS.md` §5).
 
-### Complete Asset Inventory for Upcoming Asset Preparation Phase
+### Complete Production Asset Integration Status
 
-| # | Asset | Approved Usage & Visual Treatment | Requirement Status | Pending Details / Action Before Implementation |
+All 36 verified production assets are imported and cataloged in `ASSETS.md`:
+
+| # | Asset | Approved Usage & Visual Treatment | Integration Status | Notes / Pre-Launch Review Items |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Original Burmese Harp Logo** | Independently centered in shared navbar (`h-11` mobile / `h-12` desktop, `object-contain`, light-on-dark treatment). | **Confirmed Requirement** | Owner to supply original transparent SVG or high-resolution PNG file. |
-| 2 | **Approved Hero Background Photograph** | Full-bleed Hero backdrop (`object-cover object-center`) over `#2B110E` fallback with approved `--gradient-hero-scrim`. Already contains the intended baked-in decorative background typography (no additional HTML `BURMESE` typography layer). | **Confirmed Requirement** | Imported as `src/assets/images/hero-background.webp` (`3840 × 2160`); visual crop and scrim verified in Step 10.5 dev preview. |
-| 3 | **Original Decorative Burmese Emblem** | Static decorative seal straddling Hero bottom & About top (`128px` mobile → `192–224px` desktop, soft drop shadow, `alt=""`). | **Confirmed Requirement** | Owner to supply original transparent SVG or high-resolution PNG artwork. |
-| 4 | **Two About Section Side Ornaments** | Desktop-only (`≥ 1024px` via conditional React mounting with `useMediaQuery('(min-width: 1024px)')`): `w-32 h-64` (`128 × 256px`) at `1024px–1279px` and `xl:w-48 xl:h-80` (`192 × 320px`) at `≥ 1280px`, `object-contain` (`object-left` / `object-right`); unmounted below `1024px`. | **Confirmed Requirement** | Imported as `about-ornament-left.webp` and `about-ornament-right.webp` (`1400 × 2800`); conditional mounting and clearance verified in Step 10.6 dev preview. |
-| 5 | ***Our Menu* Card Photograph** | Full-bleed top image inside Lacquer Burgundy (`#6E201E`) card with bottom burgundy gradient-fade across all viewports. | **Confirmed Requirement** | Owner to supply approved food/menu photograph (replace leftover desktop `alt`). |
-| 6 | ***Order Online* Card Photograph** | Full-bleed top image inside Burnished Ochre Gold (`#9B7243`) card with bottom ochre gradient-fade across all viewports. | **Confirmed Requirement** | Owner to supply approved food/takeout photograph (replace leftover desktop `alt`). |
-| 7 | **Three Decorative Typography Artworks** | *"Authentic Burmese Flavors"*, *"Discover Your Favorites Menu"*, *"A Taste of Myanmar Culture"* (`object-contain` on `#FAF6F0`). | **Confirmed Requirement** | Owner to supply original transparent SVG or high-resolution PNG files and confirm exact visible wording for `alt` text. |
-| 8 | **Four Initial `4:5` Promotional Graphics (*House Specials & Favorites*)** | Portrait `4:5` cards with `rounded-xl` (`12px`) corners and `shadow-md`, managed via centralized data file. | **Confirmed Requirement** | Owner to supply 4 approved `4:5` graphics/photos and confirm final dish selection (strip leftover desktop `alt` text and unconfirmed *"Burmese Brunch"* wording). |
-| 9 | **Three Publication Logos** | Monochrome/brand press marks in *As Seen In* strip (Eater, Hell Gate, CitiTour NY; `object-contain`, proportional heights). | **Pending Content Confirmation** | Owner to confirm authorization to display each publication logo, supply clean SVG/PNG files, and confirm optional article URLs. |
-| 10 | **Custom Burmese Cultural Motif (Testimonials Medallion)** | Centered motif inside double gold-ringed dark medallion straddling the top seam of *Loved by Our Community*. Replaces both exported template icons (house & temple). | **Confirmed Requirement** | Owner to supply original custom Burmese cultural motif (transparent SVG preferred). |
-| 11 | **Bottom Brand Banner Background Photograph** | Full-bleed atmospheric backdrop behind `BAY RIDGE / BURMESE HARP / AUTHENTIC BURMESE CUISINE` with `#2B110E` fallback and dark scrim. | **Confirmed Requirement** | Owner to supply approved high-resolution photograph/texture; scrim opacity tuned after receipt. |
-| 12 | **Self-Hosted WOFF2 Fonts & License Files** | Self-hosted `Cormorant Garamond` and `Montserrat` `.woff2` files + SIL OFL license files; no Google Fonts CDN requests. | **Confirmed Requirement** | Prepare WOFF2 subset/weight inventory and verify license files during asset preparation phase. |
-| 13 | **Menu PDF** | Official downloadable/viewable Burmese Harp menu PDF *(if linked from Menu / View Menu CTA)*. | **Pending Content Confirmation** | Owner to confirm whether v1 links to a Menu PDF and supply the finalized, price-verified PDF file. |
-| 14 | **Favicon & Website Metadata Imagery** | Browser favicon (`favicon.svg` / `favicon.ico`, PNG icons, `apple-touch-icon`) derived from the approved brand mark. | **Confirmed Requirement** | Generate from the owner-supplied original brand mark during asset preparation. |
-| 15 | **Social Sharing Image (`og:image`)** | Open Graph / social preview image (`1200×630` recommended) for link sharing (`AGENTS.md` §9). | **Confirmed Requirement** | Prepare from approved Burmese Harp brand/food photography once primary assets are supplied. |
-| 16 | **Approved Video Thumbnail Assets (Optional / If Needed)** | Lightweight local `16:9` poster thumbnails for the two click-to-load YouTube embeds (avoids external image requests before click). | **Pending Video Confirmation** | Confirm final 2 YouTube videos first; prepare optimized local poster thumbnails (`webp`/`jpg`) if local facades are used. |
+| 1 | **Original Burmese Harp Logo** | Independently centered in shared `Navbar` (`h-10 sm:h-11 lg:h-12`, eager), reused in `Footer` (lazy) and `privacy/index.html` header (`object-contain`, `1175 × 1512`). | **Integrated** | Imported as `src/assets/logos/burmese-harp-logo.png`. |
+| 2 | **Approved Hero Background Photograph** | Full-bleed Hero backdrop (`object-cover object-center`) over `#2B110E` fallback with approved `--gradient-hero-scrim`. Already contains the intended baked-in decorative background typography (no additional HTML `BURMESE` typography layer). | **Integrated (Owner-Approved)** | Imported as `src/assets/images/hero-background.webp` (`3840 × 2160`, eager, `fetchPriority="high"`). Retained by explicit owner decision in Step 10.15A.5 (legacy storefront awning wording acknowledged as historical branding). |
+| 3 | **Original Decorative Burmese Emblem** | Static decorative seal straddling Hero bottom & About top (`128px` mobile → `192–224px` desktop, soft drop shadow, `alt=""`, `aria-hidden="true"`). | **Integrated** | Imported as `src/assets/ornaments/hero-burmese-emblem.svg` (`512 × 512`). |
+| 4 | **Two About Section Side Ornaments** | Desktop-only (`≥ 1024px` via conditional React mounting with `useMediaQuery('(min-width: 1024px)')`): `w-32 h-64` (`128 × 256px`) at `1024px–1279px` and `xl:w-48 xl:h-80` (`192 × 320px`) at `≥ 1280px`, `object-contain` (`object-left` / `object-right`); unmounted below `1024px`. | **Integrated** | Imported as `about-ornament-left.webp` and `about-ornament-right.webp` (`1400 × 2800`, lazy, async). |
+| 5 | ***Our Menu* Card Photograph** | Full-bleed top image inside Lacquer Burgundy (`#6E201E`) card with bottom burgundy gradient-fade across all viewports (`motion-safe:group-hover:scale-105`, `700ms`). | **Integrated (Owner-Approved)** | Imported as `src/assets/images/menu-feature.webp` (`1920 × 1280`, lazy). Approved for retention by the project owner in Step 10.15A.5 (historical Step 10.15A.1 audit observations preserved). |
+| 6 | ***Order Online* Card Photograph** | Full-bleed top image inside Burnished Ochre Gold (`#9B7243`) card with bottom ochre gradient-fade across all viewports (`motion-safe:group-hover:scale-105`, `700ms`). | **Integrated** | Imported as `src/assets/images/order-online-feature.webp` (`1920 × 1280`, lazy). |
+| 7 | **Three Decorative Typography Artworks** | *"Authentic Burmese Flavors"*, *"Discover Your Favorites Menu"*, *"A Taste of Myanmar Culture"* (`object-contain` on `#FAF6F0`, center `MENU` emphasized). | **Integrated** | Imported as `typography-flavors.svg`, `typography-menu.svg`, and `typography-culture.svg` (lazy). |
+| 8 | **Four Initial `4:5` Promotional Graphics (*House Specials & Favorites*)** | Portrait `4:5` lossless WebP cards (`2160 × 2700`) with `rounded-xl` (`12px`) corners and `shadow-md`, managed via `src/data/houseSpecials.js`. | **Integrated (Owner-Confirmed Content)** | Imported from `src/assets/images/specials/` (Mohinga, Nan Gyi Thoke, Rainbow Noodle Salad, Coconut Noodle Soup). Visible prices (`$11.99` noodle dishes, `$4` Burmese Tea), brunch wording, and artwork retention were owner-confirmed in Step 10.15A.5 and added to card `alt` text; technical accessibility assessment (images of text) and lossless transfer assessment remain in Step 10.15B. |
+| 9 | **Three Publication Logos** | Press marks in *As Seen In* strip linking to confirmed Eater, Hell Gate, and CitiTourNY articles (`object-contain`, proportional heights). | **Integrated (Owner-Confirmed Permissions)** | Imported from `src/assets/logos/press/` (lazy). Required third-party permissions confirmed by the project owner in Step 10.15A.5 (not independently verified). |
+| 10 | **Custom Burmese Cultural Motif (Testimonials Medallion)** | Centered motif inside double gold-ringed dark medallion (`64px` → `80px` → `96px`) straddling the top seam of *Loved by Our Community*. | **Integrated** | Imported as `src/assets/ornaments/testimonials-burmese-motif.svg` (`256 × 256`, decorative). |
+| 11 | **Bottom Brand Banner Background Photograph** | Full-bleed steaming Burmese milk tea backdrop behind `BAY RIDGE / BURMESE HARP / AUTHENTIC BURMESE CUISINE` with `#2B110E` fallback and `--gradient-banner-scrim`. | **Integrated (Contrast Check Pending)** | Imported as `src/assets/images/bottom-banner.webp` (`3840 × 1280`, lazy). Final contrast measurement against the photograph is scheduled for Step 10.15B. |
+| 12 | **Self-Hosted WOFF2 Fonts & License Files** | Self-hosted `Cormorant Garamond` (5 faces) and `Montserrat` (4 faces) `.woff2` files + SIL OFL 1.1 license files in `public/licenses/`; zero Google Fonts CDN requests. | **Integrated** | Declared via `@font-face` (`font-display: swap`) in `src/index.css`; shared by homepage and static Privacy Policy page. |
+| 13 | **Menu PDF** | Official 14-page Burmese Harp menu PDF linked via `${import.meta.env.BASE_URL}documents/menu.pdf` (never preloaded or prefetched). | **Integrated (Owner-Confirmed Accuracy)** | Stored in `public/documents/menu.pdf` (`25.79 MB`). Owner-confirmed as the latest accurate menu in Step 10.15A.5 (independent automated PDF content inspection was unavailable; PDF accessibility assessment remains in Step 10.15B). |
+| 14 | **Favicon & Website Metadata Imagery** | Browser favicon and iOS Home Screen icon (`1024 × 1024` RGB PNGs) referenced via `%BASE_URL%` on both HTML entry points. | **Integrated** | Stored in `public/favicon.png` and `public/apple-touch-icon.png`. |
+| 15 | **Social Sharing Image (`og:image`)** | Open Graph and Twitter Card image (`1200 × 630` JPEG) wired via `site.config.js` to absolute HTTPS URL. | **Integrated (Owner-Retained)** | Stored in `public/og-image.jpg`. Retained by explicit owner decision in Step 10.15A.5, accepting the legacy `"Burmese & Japanese Cuisine"` storefront awning signage as an acknowledged historical branding issue rather than a replacement blocker. Restaurant JSON-LD `image` remains omitted as an optional future improvement. |
+| 16 | **Local YouTube Video Thumbnails** | Local `1280 × 720` WebP poster thumbnails inside click-to-load `youtube-nocookie.com` facades (zero YouTube requests before user interaction). | **Integrated (Owner-Confirmed Permissions)** | Imported as `youtube-feature-01.webp` and `youtube-feature-02.webp` (lazy). Required third-party permissions confirmed by the project owner in Step 10.15A.5 (not independently verified). |
 
 ---
 
@@ -442,18 +444,18 @@ All image URLs in the Stitch exports point to expiring external `https://lh3.goo
 
 Wrap both tiers inside a single semantic `<footer>` landmark:
 
-- **Tier 1 — Dark Espresso Information Footer (`#2B110E`):**
-  - Top border `#54221D`, internal dividers `#401915`, body ink `#E0CEBC`.
-  - **Desktop (`lg+`):** `max-w-7xl`, 4 equal columns (`lg:grid-cols-4 gap-8 lg:gap-12`):
-    1. *Brand & Copyright:* `BURMESE HARP` (`Cormorant Garamond`, `#F9E2C0`), italic tagline (`#C8B29E`), copyright notice pinned to bottom.
-    2. *Navigation:* Warm Candlelight Gold (`#E8C48E`) heading `NAVIGATION` + vertical links (`#E0CEBC`, hover `#F9E2C0`). *(Final links and inclusion of Privacy Policy / Terms & Conditions pending owner confirmation; no dead `href="#"` links.)*
-    3. *Opening Hours:* `#E8C48E` heading `OPENING HOURS`, days (`#FDF9F2`), large serif hours (`#F9E2C0`), top-bordered italic kitchen-closing & walk-in/reservation note (`#C8B29E`). *(All hours & policy text pending owner confirmation.)*
-    4. *Reach Out:* `#E8C48E` heading `REACH OUT`, `ADDRESS` and `PHONE` micro-labels in **`#E8C48E`** *(replacing `#A6BCD9`)*, confirmed address/phone, plus the outlined Facebook and Instagram social links. *(Never copy desktop's leftover Russian `tel:+74951234567` href.)*
-  - **Tablet (`md`):** 2×2 grid (`md:grid-cols-2 gap-10`).
-  - **Mobile (`< 768px`):** Full-width Brand block on top → 2-column row (`Navigation` | `Opening Hours`) → top-bordered full-width `Reach Out` split into 2 side-by-side sub-columns (`Address` | `Phone`) + outlined social links.
+- **Tier 1 — Dark Espresso Information Footer (`#2B110E`, Reconciled Steps 10.12 & 10.14B):**
+  - Top border `#54221D`, internal dividers `#401915`, body ink `#E0CEBC`, anchor target `id="contact"` (`scroll-mt-20 lg:scroll-mt-0`).
+  - **Desktop (`lg+`):** `max-w-7xl`, 4 equal columns (`lg:grid-cols-4 gap-8 xl:gap-12`) above a full-width top-bordered dynamic copyright bar (`© <year> Burmese Harp. All rights reserved.`):
+    1. **Brand:** Burmese Harp logo (`burmese-harp-logo.png`, `h-12`, lazy) paired with `BURMESE HARP` (`Cormorant Garamond`, `#F9E2C0`), italic tagline (`#C8B29E`), and outlined Facebook and Instagram `SocialLinks` (confirmed official profile URLs).
+    2. **Explore** *(supersedes earlier draft `Navigation` heading)*: Warm Candlelight Gold (`#E8C48E`) heading `EXPLORE` + `<nav aria-label="Footer navigation">` containing anchor links (`Our Story`, `Menu`, `Visit Us`), the shared `Order Online` modal trigger, and the active same-tab `Privacy Policy` link (`${BASE_URL}privacy/`). *(No Terms & Conditions or dead `href="#"` links.)*
+    3. **Opening Hours:** `#E8C48E` heading `OPENING HOURS`, owner-confirmed schedule (`Monday – Sunday`, `11:30 AM – 8:30 PM` in `America/New_York` time), and top-bordered italic notes (`Kitchen closes at 8:00 PM`, `Walk-ins welcome`).
+    4. **Find Us** *(supersedes earlier draft `Reach Out` heading)*: `#E8C48E` heading `FIND US`, `ADDRESS` and `PHONE` micro-labels in **`#E8C48E`** *(replacing desktop export's leftover `#A6BCD9`)*, owner-confirmed street address (`8510 4th Avenue, Brooklyn, NY 11209`), external Google Maps `Get Directions` link (`target="_blank" rel="noopener noreferrer"`), and confirmed telephone link `(347) 517-4225` (`tel:+13475174225`, replacing desktop export's leftover Russian phone URI).
+  - **Tablet (`md`):** 2×2 grid (`md:grid-cols-2 gap-10`) + full-width dynamic copyright bar.
+  - **Mobile (`< 768px`):** Full-width `Brand` block (with logo, tagline, and social links) on top → 2-column row (`Explore` | `Opening Hours`) → top-bordered full-width `Find Us` split into 2 side-by-side sub-columns (`Address` + `Get Directions` | `Phone`) → full-width dynamic copyright bar.
 - **Tier 2 — Full-Width Bottom Brand Banner [Owner-Approved — Production]:**
-  - Full-width photographic band (`min-h-[130px] md:min-h-[170px] lg:min-h-[200px]`, `py-8 md:py-12 lg:py-16`, `px-5`) with **`#2B110E` Dark Espresso fallback background** so white text stays readable even while the image loads or if an image fails.
-  - **Protective Dark Scrim (Desktop & Mobile):** Apply an explicit protective dark overlay across **all** viewports (baseline `bg-[#2B110E]/50` or a vertical/radial dark scrim, tuned to the final supplied photograph during implementation) to ensure WCAG 2.2 AA contrast.
+  - Full-width photographic band (`bottom-banner.webp`, lazy, `min-h-[130px] md:min-h-[170px] lg:min-h-[200px]`, `py-8 md:py-12 lg:py-16`, `px-5`) with **`#2B110E` Dark Espresso fallback background** so white text stays readable even while the image loads or if an image fails.
+  - **Protective Dark Scrim (Desktop & Mobile):** Applies `--gradient-banner-scrim: linear-gradient(180deg, rgba(43, 17, 14, 0.48) 0%, rgba(43, 17, 14, 0.62) 100%)` across all viewports *(final contrast measurement against `bottom-banner.webp` scheduled in Step 10.15)*.
   - **Centered Brand Lockup:** `BAY RIDGE` (`Montserrat` `700`, `12px–14px`, uppercase, `tracking-[0.3em]–[0.4em]`) → `BURMESE HARP` (`Cormorant Garamond` **`700`**, `32px–60px`, uppercase, `tracking-[0.14em]–[0.16em]`, `#FFFFFF`) → `AUTHENTIC BURMESE CUISINE` (`Montserrat` `600`, `12px`, uppercase, `tracking-[0.25em]–[0.35em]`). Do not invent or generate the background photo.
 
 ### 13. Buttons and Interactive Elements
@@ -492,7 +494,7 @@ Wrap both tiers inside a single semantic `<footer>` landmark:
 | **House Specials & Favorites** | Centered header + 2×2 static `4:5` grid (`gap-3`) | Split header + 2-col static `4:5` grid (`gap-5`–`gap-6`) | Split header + 4-col static `4:5` grid (`gap-6`) |
 | **As Seen In + Videos** | Wrapping logo row + 2 stacked `16:9` `#F5EFE6` click-to-load facades | Wrapping logo row + 2-col `16:9` `#F5EFE6` click-to-load facades | Full logo row + 2-col `16:9` `#F5EFE6` click-to-load facades |
 | **Customer Testimonials** | Mahogany radial gradient + `64px` custom Burmese medallion + stacked quotes | Radial gradient + `80px` custom medallion + centered stacked quotes | Radial gradient + `96px` custom medallion + 3-col quotes |
-| **Footer Info** | `#2B110E` Brand top → 2-col (Nav/Hours) → 2-col (Address/Phone) + outlined socials | `#2B110E` 2×2 grid + outlined socials | `#2B110E` 4-col grid + outlined socials |
+| **Footer Info** | `#2B110E` Brand + logo + socials top → 2-col (`Explore` / `Opening Hours`) → `Find Us` 2-col (`Address` + `Get Directions` / `Phone`) → copyright bar | `#2B110E` 2×2 grid (`Brand`, `Explore`, `Opening Hours`, `Find Us`) + copyright bar | `#2B110E` 4-col grid (`Brand`, `Explore`, `Opening Hours`, `Find Us`) + copyright bar |
 | **Bottom Brand Banner** | `min-h-[130px]`, `#2B110E` fallback + dark scrim, `12px+` lockup | `min-h-[170px]`, `#2B110E` fallback + dark scrim | `min-h-[200px]`, `#2B110E` fallback + dark scrim, `700` Bold display |
 
 ### 3. Resolved Desktop vs. Mobile Inconsistencies
@@ -518,19 +520,24 @@ Every historical discrepancy between the exported Desktop and Mobile Stitch refe
 
 ## H. Motion and Interaction Principles
 
-**[Owner-Approved — Production]:**
+**[Owner-Approved — Production, Reconciled Steps 10.13 & 10.13.6]:**
 
-- **Subtle, Editorial Interactions Only:**
-  - Gentle color and opacity transitions (`150ms–250ms`, `ease-out`) on navigation links, footer links, and social icons.
-  - Refined button hover and `:focus-visible` states (`200ms–300ms`), with subtle tactile feedback (`motion-safe:active:scale-[0.98]`) on CTA pills.
-  - Restrained photographic hover zoom (`motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-700` inside `overflow-hidden`) on *Savor the Tradition* card photos and subtle hover elevation on interactive video facades/clickable publication links.
-  - **No interactive hover motion on purely static decorative assets** (specifically removing hover scale from the static Hero Burmese emblem).
-  - Smooth React-managed mobile navigation drawer open/close interaction (replacing raw DOM scripts from `Mobile/code.html`), supporting `Escape` dismissal, route/anchor dismissal, and automatic closure when resizing to `lg+`.
+- **Finalized Editorial Motion Treatments (Verified Against Implemented Source):**
+  - **Standard interactive color & opacity feedback (`200ms`):** Navigation links, mobile drawer links, social links, ordering modal controls, footer links, and Privacy Policy links use restrained `transition-colors duration-200` / `transition-opacity duration-200` transitions.
+  - **Primary & outline pill buttons (`PillButton`):** `transition-colors duration-200 ease-out motion-safe:transition-[color,background-color,border-color,box-shadow,transform,scale] motion-safe:active:scale-[0.98]` (tactile `98%` press scale disabled when `disabled` or under reduced motion).
+  - **Press logo links (`MediaFeaturesSection`):** `transition-opacity duration-200 ease-out hover:opacity-80 motion-safe:transition-[opacity,transform,scale] motion-safe:hover:scale-[1.03]` (`103%` scale over `200ms`).
+  - **YouTube facade play control (`YouTubeFacade`):** `transition-colors duration-200 ease-out group-hover:bg-lacquer-burgundy motion-safe:transition-[color,background-color,border-color,transform,scale] motion-safe:group-hover:scale-105` (`105%` scale over `200ms`).
+  - **YouTube facade thumbnail zoom (`YouTubeFacade`):** `motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]` (`103%` scale over `500ms` inside `overflow-hidden`).
+  - **Menu & Order feature card photography (`SavorFeatureCard`):** `motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105` (`105%` scale over `700ms` inside `overflow-hidden`).
+  - **Tailwind CSS v4 Independent `scale` Property Rule (Step 10.13.6):** Because Tailwind CSS v4 compiles `scale-*` utilities to the independent CSS `scale` property rather than `transform`, every custom composite `motion-safe:transition-[...]` list explicitly includes `scale` alongside `transform` (while Tailwind's built-in `motion-safe:transition-transform` already emits `transform, translate, scale, rotate`).
+  - **Mobile navigation drawer & OrderingModal:** React-managed mobile disclosure drawer (`Escape`, anchor-click, outside-pointer, and `1024px+` resize dismissal) and a single shared native `<dialog>` `OrderingModal` with scroll locking and trigger/fallback focus restoration.
+- **Approved Static Decorative Elements (Zero Motion):**
+  - Hero Burmese emblem (`hero-burmese-emblem.svg`), About section side ornaments (`about-ornament-left/right.webp`), Decorative Typography strip (`typography-*.svg`), House Specials promotional cards (`specials/*.webp`), Testimonials & Burmese cultural motif medallion (`testimonials-burmese-motif.svg`), and Bottom Brand Banner (`bottom-banner.webp`) remain strictly static with zero hover, scroll, or entrance animations.
 - **Strict Motion Boundaries (`AGENTS.md` §6):**
-  - Do **not** introduce parallax scrolling, scroll-hijacking, autoplay video/carousels, intrusive pop-ups/modals, or gratuitous entrance bounce animations.
+  - Do **not** introduce parallax scrolling, scroll-hijacking, autoplay video/carousels, intrusive pop-ups, custom cursors, or gratuitous entrance animations.
   - Do **not** add a separate dark mode theme toggle.
 - **Reduced Motion Support (`prefers-reduced-motion`):**
-  - Respect `@media (prefers-reduced-motion: reduce)` globally: disable smooth scrolling (`scroll-behavior: auto`), suppress hover scaling transforms, and collapse transition durations so motion-sensitive visitors experience clean, instant state changes.
+  - Global `@media (prefers-reduced-motion: reduce)` in `src/index.css` disables smooth scrolling (`scroll-behavior: auto`) and collapses animation/transition durations to `0.01ms`, while Tailwind `motion-safe:` variants suppress all hover/active `scale` transforms so motion-sensitive visitors experience clean, instant state changes without losing focus outlines or interaction feedback.
 
 ---
 
@@ -573,92 +580,25 @@ Every historical discrepancy between the exported Desktop and Mobile Stitch refe
 
 ---
 
-## K. Implementation Architecture: Tailwind CSS v4 Mapping & Stitch Workflow
+## K. Implementation Architecture: Tailwind CSS v4 Mapping, Multi-Page Privacy & SEO
 
-> **Documentation-Only Boundary:** This section defines the finalized CSS-first theme mapping and authorized development workflow for future implementation. **`src/index.css` and all source files remain untouched until implementation is authorized.**
+> **Implementation Status (Reconciled through Step 10.14B):** `src/index.css`, the unified React homepage (`src/App.jsx`), the standalone static Privacy Policy page (`privacy/index.html`), centralized domain/SEO configuration (`site.config.js`), and Vite 8 multi-page build rules (`vite.config.js`) are implemented locally. The code block below reflects the active `src/index.css` theme and base system.
 
-### 1. Approved Tailwind CSS v4 Theme Mapping (`src/index.css` Blueprint)
+### 1. Implemented Tailwind CSS v4 Theme Mapping (`src/index.css`)
 
 ```css
 /* ==========================================================================
-   Burmese Harp Website — Approved Tailwind CSS v4 Theme Mapping
-   DOCUMENTATION ONLY: Do not apply until Asset Preparation & Implementation
-   are authorized. Compatible with React (JS/JSX), Vite, and GitHub Pages.
+   Burmese Harp Website — Implemented Tailwind CSS v4 Design System
+   Active in src/index.css (shared by index.html and privacy/index.html).
+   Compatible with React (JS/JSX), Vite 8, and GitHub Pages base paths.
    ========================================================================== */
 
 @import "tailwindcss";
 
-/* --------------------------------------------------------------------------
-   Self-Hosted WOFF2 Font Declarations (Schematic — Populate After Asset Prep)
-   Place verified .woff2 files in src/assets/fonts/ so Vite resolves and
-   prefixes URLs automatically with the GitHub Pages `base` path.
-   Load ONLY weights/styles required by the final typography audit.
-   -------------------------------------------------------------------------- */
-/*
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./assets/fonts/cormorant-garamond/<regular-400>.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./assets/fonts/cormorant-garamond/<regular-400-italic>.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./assets/fonts/cormorant-garamond/<medium-500>.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./assets/fonts/cormorant-garamond/<semibold-600>.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./assets/fonts/cormorant-garamond/<bold-700>.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Montserrat";
-  src: url("./assets/fonts/montserrat/<regular-400>.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Montserrat";
-  src: url("./assets/fonts/montserrat/<medium-500>.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Montserrat";
-  src: url("./assets/fonts/montserrat/<semibold-600>.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Montserrat";
-  src: url("./assets/fonts/montserrat/<bold-700>.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-*/
+/* 9 Self-Hosted WOFF2 @font-face rules in src/index.css:
+   - Cormorant Garamond: 400, 400 italic, 500, 600, 700
+   - Montserrat: 400, 500, 600, 700
+   All use font-display: swap; SIL OFL 1.1 licenses retained in public/licenses/. */
 
 @theme {
   /* === Approved Core Surface Colors === */
@@ -673,7 +613,7 @@ Every historical discrepancy between the exported Desktop and Mobile Stitch refe
   /* === Approved Core Brand & Accent Colors === */
   --color-lacquer-burgundy: #6e201e;     /* Lacquer Burgundy — Our Menu card & fade */
   --color-deep-wine: #4a0a0d;            /* Deep Wine Burgundy — sticky mobile navbar */
-  --color-ochre-gold: #9b7243;           /* Burnished Ochre Gold — Order Online baseline (verify CTA contrast) */
+  --color-ochre-gold: #9b7243;           /* Burnished Ochre Gold — Order Online baseline */
   --color-terracotta: #a2482e;           /* Spiced Terracotta — light-surface eyebrows */
   --color-candlelight-gold: #e8c48e;     /* Warm Candlelight Gold — dark-surface accents, stars, footer sub-labels */
   --color-champagne: #f9e2c0;            /* Soft Champagne — dark-surface serif headings & hours */
@@ -681,6 +621,7 @@ Every historical discrepancy between the exported Desktop and Mobile Stitch refe
   /* === Supporting Structural & Interactive Colors === */
   --color-lacquer-border: #581715;       /* Menu card border */
   --color-ochre-border: #835f35;         /* Order card border */
+  --color-ochre-accessible: #6b4c26;     /* Higher-contrast darkened ochre ink for Order Now hover state */
   --color-mahogany-center: #54221d;      /* Testimonials radial center & footer top border */
   --color-mahogany-outer: #351411;       /* Testimonials radial outer stop */
   --color-medallion-bg: #421614;         /* Testimonials medallion fill */
@@ -698,7 +639,7 @@ Every historical discrepancy between the exported Desktop and Mobile Stitch refe
   --color-light-primary: #fdf9f2;        /* Primary light headings, reviewer names, phone */
   --color-light-nav: #e7e5e4;            /* Desktop overlay nav links & social icons */
   --color-light-body: #e0cebc;           /* Testimonial quotes & footer body/links */
-  --color-light-muted: #c8b29e;          /* Footer italic notes & copyright (verify contrast) */
+  --color-light-muted: #c8b29e;          /* Footer italic notes & copyright */
 
   /* === Border & Hairline Colors === */
   --color-border-parchment: #ece2d0;     /* Parchment section & header hairlines */
@@ -720,41 +661,40 @@ Every historical discrepancy between the exported Desktop and Mobile Stitch refe
   --shadow-cartouche: 0 8px 18px rgba(35, 10, 10, 0.16);
 }
 
-/* Non-theme composite gradients & accessibility baseline (reconciled through Step 10.6) */
+/* Composite gradients & adaptive focus tokens active in src/index.css */
 :root {
   --gradient-reviews-bg: radial-gradient(circle at 50% 30%, #54221d 0%, #351411 100%);
   --gradient-hero-scrim: linear-gradient(180deg, rgba(43, 17, 14, 0.62) 0%, rgba(43, 17, 14, 0.58) 48%, rgba(43, 17, 14, 0.76) 100%);
   --gradient-menu-card-fade: linear-gradient(to top, #6e201e 0%, transparent 55%, rgba(0, 0, 0, 0.3) 100%);
   --gradient-order-card-fade: linear-gradient(to top, #9b7243 0%, transparent 55%, rgba(0, 0, 0, 0.3) 100%);
-  --gradient-banner-scrim: linear-gradient(to bottom, rgba(43, 17, 14, 0.48), rgba(43, 17, 14, 0.62));
-}
+  --gradient-banner-scrim: linear-gradient(180deg, rgba(43, 17, 14, 0.48) 0%, rgba(43, 17, 14, 0.62) 100%);
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  --focus-ring-light: var(--color-lacquer-burgundy);
+  --focus-ring-dark: var(--color-candlelight-gold);
+  --focus-ring-color: var(--focus-ring-light);
 }
 ```
 
+Additional active base rules in `src/index.css` include `font-synthesis-weight: none` and `font-synthesis-style: none` (preventing faux bold/italic synthesis), surface-adaptive `[data-surface="light"|"dark"]` `:focus-visible` outlines (`2px solid var(--focus-ring-color)` with `2px` offset), `.ordering-dialog::backdrop` styling (`rgba(43, 17, 14, 0.72)` with `blur(2px)`), and the global `@media (prefers-reduced-motion: reduce)` baseline.
+
 **Reduced-Motion Implementation Requirement:**
 
-Reducing animation and transition durations alone does not prevent transform-based movement. Apply Tailwind CSS v4 `motion-safe:` variants to non-essential hover scaling and transform-based animations.
-
-Recommended utility classes:
-
-`motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-700`
+Reducing animation and transition durations alone does not prevent transform-based movement. Apply Tailwind CSS v4 `motion-safe:` variants to non-essential hover scaling and transform-based animations, and include `scale` explicitly in custom composite `motion-safe:transition-[...]` property lists because Tailwind CSS v4 emits the independent CSS `scale` property.
 
 Avoid unconditional hover scaling where reduced-motion support is required. Visitors who enable `prefers-reduced-motion: reduce` must not experience non-essential image scaling, decorative movement, or transform-based animations. Preserve accessible focus indicators and essential interaction feedback.
 
+### 2. Implemented Application, Multi-Page Privacy Policy & SEO Architecture (Steps 10.14A–10.14B)
 
-### 2. Authorized Stitch Skills & Implementation Workflow
+- **Unified Homepage Composition (`src/App.jsx`):** The complete homepage renders identically in development and production (`ProductionFoundationShell` and `DevelopmentHomepagePreview` have been removed, and no development placeholders are exposed in production). It renders the skip link, `Navbar`, `<main id="main-content">` (containing all seven content sections: `HeroSection`, `AboutSection`, `MenuAndOrderSection`, `DecorativeTypographySection`, `HouseSpecialsSection`, `MediaFeaturesSection`, `TestimonialsSection`), `Footer` (containing `BottomBrandBanner`), and a single shared `OrderingModal` connected to all four ordering triggers (`Navbar`, mobile `HeroSection`, `MenuAndOrderSection`, and `Footer`).
+- **Vite 8 Multi-Page Architecture (`vite.config.js`):** Uses `build.rolldownOptions.input` with two HTML entry points (`index.html` → `dist/index.html` and `privacy/index.html` → `dist/privacy/index.html`), enabling direct, refreshable, bookmarkable access to `/privacy/` without React Router or SPA 404 workarounds.
+- **Standalone Static Privacy Policy (`privacy/index.html`):** Pure static HTML (zero JavaScript) reusing `src/index.css`, self-hosted fonts, Burmese Harp logo, `max-w-[780px]` Parchment editorial reading surface, Espresso header/footer, base-aware `Back to Home` links, and accessible external links. Technical implementation is approved; final policy wording and launch effective date remain pending owner approval before publication.
+- **Centralized Domain, SEO Metadata & Sitemap (`site.config.js` + `vite.config.js`):**
+  - `site.config.js` defines the single authoritative planned public URL (`https://copaistudiomm-webdev.github.io/BurmeseHarpWeb/`), automatically deriving Vite's `base` path (`/BurmeseHarpWeb/`), distinct canonical URLs, complete static Open Graph and Twitter Card metadata, Restaurant JSON-LD URLs, and `dist/sitemap.xml` (containing the two HTML entry points).
+  - Homepage `Restaurant` JSON-LD is generated at build time from confirmed `src/data/restaurant.js` and `src/data/socialLinks.js` records; the optional `image` field is currently omitted pending replacement of the legacy storefront signage in `public/og-image.jpg`.
+  - Authoritative `robots.txt` is deferred until host-root control exists (a project-subdirectory `robots.txt` does not govern host-level crawling).
+  - *Note:* Technical SEO and deployment base configuration are prepared locally only; the website is **not yet deployed or launch-authorized**.
+
+### 3. Authorized Stitch Skills & Implementation Workflow
 
 When website implementation is authorized, follow this workflow:
 
@@ -795,55 +735,57 @@ All 13 visual and UX design decisions have been approved by the project owner an
 - [x] **12. YouTube Video Integration:** Two `16:9` click-to-load `youtube-nocookie.com` embeds inside Warm Parchment Frames (`#F5EFE6`), rendering lightweight thumbnail facades with accessible play buttons before user interaction.
 - [x] **13. Motion, Interaction & No Dark Mode:** Subtle editorial hover/focus transitions, `prefers-reduced-motion` support, no parallax/scroll hijacking/autoplay/pop-ups, and no separate dark mode toggle.
 
-### 2. Outstanding Asset Requirements (Asset Preparation Phase)
+### 2. Asset Integration Status (Reconciled with `ASSETS.md`)
 
-Do not begin full implementation until required local assets are prepared and verified (Section E tracks full usage details):
+All **36 approved production assets** are imported into `src/assets/` and `public/`, wired into the production build, and preserved unmodified under the Quality-First Optimization Policy (`ASSETS.md` §K). The 5 obsolete Vite starter files were removed during Step 10.2.
 
-- [ ] **Original Burmese Harp logo** *(confirmed requirement — transparent SVG or high-res PNG for dark backgrounds)*.
-- [ ] **Approved Hero background photograph** *(confirmed requirement — high-res; confirm subject & mobile crop)*.
-- [ ] **Original decorative Burmese emblem** *(confirmed requirement — transparent SVG/PNG)*.
-- [ ] **Two About section side ornaments** *(confirmed requirement — original artwork; verify dimensions & crop on receipt)*.
-- [ ] ***Our Menu* card photograph** *(confirmed requirement — approved food/menu photo)*.
-- [ ] ***Order Online* card photograph** *(confirmed requirement — approved food/takeout photo)*.
-- [ ] **Three decorative typography artworks** *(confirmed requirement — original transparent SVG/PNG files)*.
-- [ ] **Four initial `4:5` promotional graphics** for *House Specials & Favorites* *(confirmed requirement — exact dish selection pending content confirmation)*.
-- [ ] **Three publication logos** (Eater, Hell Gate, CitiTour NY) *(pending press/logo usage confirmation)*.
-- [ ] **Custom Burmese cultural motif** for the Testimonials medallion *(confirmed requirement — original artwork to be supplied)*.
-- [ ] **Bottom banner background photograph** *(confirmed requirement — high-res atmospheric photo/texture)*.
-- [ ] **Self-hosted WOFF2 font files & SIL OFL license files** for `Cormorant Garamond` and `Montserrat` *(confirmed requirement — finalize exact weight inventory during asset prep)*.
-- [ ] **Menu PDF** *(pending confirmation of Menu PDF workflow and finalized prices)*.
-- [ ] **Favicon & website metadata imagery** *(confirmed requirement — derived from original brand mark)*.
-- [ ] **Social sharing image (`og:image`)** *(confirmed requirement — derived from approved photography/branding)*.
-- [ ] **Approved video thumbnail assets, if needed** *(pending confirmation of the 2 YouTube videos)*.
+- [x] **Brand identity & ornaments (8 files):** `burmese-harp-logo.png`, `hero-burmese-emblem.svg`, `about-ornament-left.webp`, `about-ornament-right.webp`, `testimonials-burmese-motif.svg`, `typography-flavors.svg`, `typography-menu.svg`, `typography-culture.svg`.
+- [x] **Website photography (4 files):** `hero-background.webp`, `menu-feature.webp`, `order-online-feature.webp`, `bottom-banner.webp`.
+- [x] **House Specials & Favorites lossless graphics (4 files):** `special-mohinga.webp`, `special-nan-gyi-thoke.webp`, `special-rainbow-noodle-salad.webp`, `special-coconut-noodle-soup.webp`. *(Retained by owner decision in Step 10.15A.5 with confirmed prices and brunch wording reflected in `alt` text; technical accessibility and performance assessments remain tracked in §L.4.)*
+- [x] **Self-hosted WOFF2 fonts & SIL OFL 1.1 licenses (11 files):** 5 `Cormorant Garamond` faces, 4 `Montserrat` faces, and 2 `OFL.txt` license files in `public/licenses/`.
+- [x] **Press & YouTube local media assets (5 files):** `press-eater.svg`, `press-hell-gate.svg`, `press-cititourny.svg`, `youtube-feature-01.webp`, `youtube-feature-02.webp`. *(Required third-party permissions confirmed by project owner in Step 10.15A.5; not independently verified.)*
+- [x] **Metadata assets & Menu PDF (4 files):** `public/favicon.png`, `public/apple-touch-icon.png`, `public/og-image.jpg`, and `public/documents/menu.pdf`. *(Existing `og-image.jpg` retained by owner decision acknowledging legacy storefront signage; `menu.pdf` accuracy owner-confirmed, with independent automated inspection unavailable.)*
 
-### 3. Pending Business and Content Verification (`AGENTS.md` §2, §3, §4, §10)
+### 3. Owner-Confirmed Business Facts & Content Decisions (`AGENTS.md` §2–§4, §10)
 
-Approval of the visual design system does **not** confirm any of the following business facts. Every item below remains pending explicit owner confirmation before publication:
+#### Confirmed by Project Owner and Implemented in `src/data/`
 
-- [ ] **Official restaurant address** *(verify whether `8510 4th Avenue, Brooklyn, NY 11209` from exports is exact)*.
-- [ ] **Official phone number** *(verify whether `(347) 517-4225` is exact; never use export's Russian `tel:+74951234567`)*.
-- [ ] **Current opening hours** *(verify `Monday – Sunday, 11:30 AM – 8:30 PM` from exports)*.
-- [ ] **Kitchen closing time** *(verify `Kitchen closes at 8:00 PM` from exports)*.
-- [ ] **Walk-in and reservation policy wording** *(verify `Walk-ins & reservations welcome.` from exports)*.
-- [ ] **Exact online ordering platforms and URLs** *(verify whether Toast, Fantuan, or other providers are active and supply exact URLs)*.
-- [ ] **Official Facebook and Instagram URLs**.
-- [ ] **Final navigation link labels and destinations** *(confirm exact top-nav and footer-nav labels and anchor/page targets)*.
-- [ ] **Final Menu PDF** *(confirm current dishes, spelling, descriptions, dietary/allergen status, and prices)*.
-- [ ] **Actual YouTube video URLs and titles** *(confirm the 2 videos to embed, or confirm if video count changes)*.
-- [ ] **Publication article URLs and logo usage** *(confirm authorization for Eater, Hell Gate, and CitiTour NY logos and whether they link to articles)*.
-- [ ] **Customer testimonial accuracy and permission** *(confirm permission to publish Sandy Dai, Yan Aung, and Israel Santana reviews and verify spelling such as `Falooda` vs. `Faluda`)*.
-- [ ] **Final promotional dish selection** for the 4 *House Specials & Favorites* cards.
-- [ ] **Current lunch special availability and pricing** *(reconfirm the previously supplied `$13.99`, `11:30 AM–4:00 PM` daily Lunch Special eligibility and wording from `AGENTS.md` §4 before displaying)*.
-- [ ] **Burmese Brunch availability** *(confirm whether brunch is offered; remove unconfirmed *"Burmese Brunch"* wording unless explicitly approved)*.
-- [ ] **Final Privacy Policy requirements** *(confirm whether a Privacy Policy page/link is needed for v1)*.
-- [ ] **Whether Terms & Conditions are necessary for version one** *(do not publish dead `href="#"` legal links)*.
+- [x] **Official restaurant address & directions:** `8510 4th Avenue, Brooklyn, NY 11209, USA` + Google Maps directions URL (`src/data/restaurant.js`).
+- [x] **Official telephone:** `(347) 517-4225` / `tel:+13475174225` (`src/data/restaurant.js`).
+- [x] **Opening hours, kitchen closing & walk-in wording:** `Monday – Sunday`, `11:30 AM – 8:30 PM` (`America/New_York`), `Kitchen closes at 8:00 PM`, `Walk-ins welcome` (`src/data/restaurant.js`).
+- [x] **Official online ordering platforms:** Toast (`toast.app/r/burmese-harp-8510-4th-avenue/order?utm_medium=redirect`) and Fantuan (`www.fantuanorder.com/store/burmese-harp/us-4857269`) via the single shared `OrderingModal` (`src/data/ordering.js`).
+- [x] **Official social media profiles:** Facebook (`facebook.com/profile.php?id=61562890561327`) and Instagram (`instagram.com/burmese.harp.brooklyn/`) (`src/data/socialLinks.js`).
+- [x] **Navigation & legal destinations:** Primary anchor links (`Our Story`, `Menu`, `Visit Us`), Footer `Explore` navigation + active same-tab `Privacy Policy` link (`${BASE_URL}privacy/`), and no Terms & Conditions page for v1 (`src/data/navigation.js`).
+- [x] **Three owner-confirmed customer testimonials:** Verbatim quotations and individual `5`-star ratings from **Sandy Dai**, **Yan Aung**, and **Israel Santana**, attributed to `Google Maps` with owner-confirmed publication permission (`src/data/testimonials.js`). *Important:* These three selected reviews are **not** represented as an aggregate restaurant rating, and individual original review URLs remain unavailable (`sourceUrl: null`).
+- [x] **Approved press article & YouTube video destinations:** Eater, Hell Gate, and CitiTourNY article links and two click-to-load `youtube-nocookie.com` video entries (`Ui9sT4Ol5NU` and `xua5pfF_Ln8`) (`src/data/mediaFeatures.js`); required third-party content permissions confirmed by the project owner in Step 10.15A.5 (not independently verified).
+- [x] **Menu PDF, `menu-feature.webp`, Hero & `og-image.jpg` confirmed (Step 10.15A.5):** The 14-page `public/documents/menu.pdf` is owner-confirmed as the latest approved and accurate menu (independent automated content inspection was unavailable); `menu-feature.webp`, `hero-background.webp`, and `public/og-image.jpg` are retained by explicit owner decision (accepting the legacy `"Burmese & Japanese Cuisine"` storefront awning signage as an acknowledged historical branding issue rather than an unresolved replacement requirement).
+- [x] **House Specials pricing, brunch wording & accessible `alt` text confirmed (Step 10.15A.5):** Owner confirmed `$11.99` for all four featured noodle dishes, `$4` for Burmese Tea, existing Burmese Brunch wording, and retention of all four graphics; essential pricing and brunch wording have been added to each card's `alt` text in `src/data/houseSpecials.js`. *(Alternative text alone does not resolve all WCAG considerations for images of text; further assessment remains in Step 10.15B.)*
+- [x] **Privacy Policy wording approved (Step 10.15A.5):** Current wording in `privacy/index.html` is approved by the project owner; the launch-approved effective date will be added at launch.
 
-### 4. Implementation-Stage Visual and Accessibility Validation
+### 4. Implementation Status, Baseline Results & Pre-Deployment Checklist
 
-Owner-confirmed **development preview** browser checks have been completed for **Steps 10.4–10.6** (Navbar, Hero photograph/scrim/emblem, and About conditional ornaments/typography). However, the production build currently renders the neutral `ProductionFoundationShell`, and **the complete website has not yet achieved WCAG 2.2 AA compliance or finished integrated production testing**. The following checks remain pending across remaining sections (Steps 10.7–10.12) and full integrated production validation:
+#### Implementation Version 1.0 Accepted (Steps 10.2–10.15)
 
-- [ ] **Photographic Crops & Focal Points:** Verify remaining sections' crops (*Our Menu* card, *Order Online* card, *House Specials & Favorites* `4:5` cards, and Bottom Brand Banner) and re-verify integrated Hero crops across `320px`, `390px`, `768px`, `1024px`, and `1280px+` in production integration.
-- [ ] **Ornament Silhouettes & Text Clearance:** Verify the custom Burmese testimonials medallion (Step 10.11) and re-verify Hero emblem and desktop (`1024px+` / `1280px+`) About side ornament clearance in the integrated production homepage.
-- [ ] **Self-Hosted Font Metrics & Loading:** Verify rendered `Cormorant Garamond` and `Montserrat` line breaks across remaining sections and verify GitHub Pages subpath asset loading in final production builds with zero external font requests.
-- [ ] **WCAG 2.2 AA Contrast Verification:** Complete rendered contrast verification across all remaining sections and the integrated production homepage—especially Burnished Ochre Gold (`#9B7243`) with `ORDER NOW` text, Bottom Brand Banner scrim, muted footer captions (`#C8B29E` on `#2B110E`), and all `:focus-visible` states. *(Hero scrim contrast was checked in Step 10.5 dev preview; full site compliance remains pending.)*
-- [ ] **Keyboard, Screen-Reader & Mobile Reflow Testing:** Complete end-to-end keyboard traversal, screen-reader audit, click-to-load YouTube facade activation, `prefers-reduced-motion`, touch target spacing, and `320px` reflow on the fully integrated production homepage and target browsers/devices.
+- [x] Design system, 9 self-hosted WOFF2 fonts, shared UI primitives, responsive `Navbar` & `MobileMenu`, all seven homepage sections, two-tier `Footer` & `BottomBrandBanner`, and single shared `OrderingModal` (4 triggers) implemented and unified in `src/App.jsx` for both dev and production builds (`ProductionFoundationShell` removed).
+- [x] Motion & interaction refinement completed (Steps 10.13 & 10.13.6), including Tailwind CSS v4 independent `scale` transition properties and `prefers-reduced-motion` safeguards.
+- [x] Standalone static Privacy Policy (`privacy/index.html`), Vite 8 multi-page build (`base: '/BurmeseHarpWeb/'`), centralized `site.config.js`, static SEO metadata, `Restaurant` JSON-LD, and build-generated `dist/sitemap.xml` implemented and verified in local dev/preview browser checks.
+- [x] Content readiness audit and owner content finalization completed (Steps 10.15A.1 & 10.15A.5): all 36 original assets and approved functionality preserved untouched; House Specials `alt` text updated with owner-confirmed prices and brunch wording.
+- [x] **Step 10.15 Final Implementation Acceptance (Version 1.0 Accepted with Known Limitations):** Officially accepted by the project owner, with public deployment pending.
+  - **Lighthouse Automated Baseline (Mobile / Desktop):** Performance `74 / 76`, Accessibility `100 / 100`, Best Practices `100 / 100`, SEO `100 / 100`.
+  - **Known Performance Limitations:** Simulated Largest Contentful Paint (LCP) measured at `38.26s` (Mobile) and `6.24s` (Desktop), driven primarily by preserving original uncompressed/lossless assets.
+  - **Known Accessibility Limitations:** Lighthouse Accessibility `100 / 100` is an automated baseline only; **full manual WCAG 2.2 AA compliance (including text-heavy promotional graphics) and Menu PDF accessibility have not been established**.
+
+#### Remaining Pre-Deployment Requirements
+
+- [ ] **Privacy Policy Effective Date:** Add the launch-approved effective date to `privacy/index.html` at launch (and update hosting-specific privacy disclosures if the hosting provider changes).
+- [ ] **Hosting Eligibility & Deployment Configuration:** Confirm GitHub Pages commercial hosting eligibility for a restaurant website (or select an alternative static hosting provider); configure deployment pipeline, custom domain/DNS (if applicable), and authoritative host-root `robots.txt` when host-root control exists.
+- [ ] **Live Deployment Verification:** Verify all routes, bundled assets, icons, Menu PDF, and metadata on the live public URL after deployment.
+
+#### Post-Launch Deferred Optimizations & Refinements (Owner Decision)
+
+All optional performance optimizations and minor visual refinements below have been explicitly deferred by the project owner until after launch, preserving all 36 original assets and approved v1.0 functionality:
+
+- [ ] **Hero Preloading & Logo Optimization:** Defer Hero image preloading adjustments and `burmese-harp-logo.png` size optimization.
+- [ ] **Responsive Image Derivatives & Artwork Compression:** Defer generating responsive image derivatives or recompressing the four lossless `specials/*.webp` cards and desktop ornaments.
+- [ ] **Minor Contrast Refinements:** Defer `:focus-visible` outline contrast refinement on the Burnished Ochre Gold `ORDER NOW` pill button and `BottomBrandBanner` contrast tuning.
+- [ ] **Optional Future Enhancements:** Optional `Restaurant` JSON-LD `image` selection, future storefront/social-sharing photo refresh, binding remaining inline strings to `src/data/pageContent.js`, and any future manual accessibility/PDF remediation.

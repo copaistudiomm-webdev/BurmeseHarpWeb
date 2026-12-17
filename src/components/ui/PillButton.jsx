@@ -10,7 +10,7 @@ const VARIANT_CLASSES = {
 }
 
 const BASE_CLASSES =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 motion-safe:active:scale-[0.98]'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ease-out motion-safe:transition-[color,background-color,border-color,box-shadow,transform,scale] motion-safe:active:scale-[0.98]'
 
 const DISABLED_CLASSES =
   'disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:shadow-none disabled:motion-safe:active:scale-100'

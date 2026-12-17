@@ -2,9 +2,12 @@
  * Shared single-page anchor navigation and legal link configuration.
  *
  * Primary links use native section anchors. Privacy Policy is the only
- * approved legal navigation item for v1 and must be omitted in production
- * until its destination is confirmed.
+ * approved legal navigation item for v1 and resolves relative to Vite's
+ * configured `BASE_URL` so it works under both GitHub Pages project subpaths
+ * and future custom root domains.
  */
+
+const baseUrl = import.meta.env.BASE_URL || '/'
 
 export const logoLink = {
   href: '#top',
@@ -38,8 +41,8 @@ export const legalLinks = [
   {
     id: 'privacy-policy',
     label: 'Privacy Policy',
-    href: null,
-    verified: false,
+    href: `${baseUrl}privacy/`,
+    verified: true,
   },
 ]
 

@@ -2,8 +2,9 @@
  * House Specials & Favorites promotional graphics in owner-approved display order.
  *
  * Asset dimensions (2160 x 2700, 4:5 portrait) are verified in ASSETS.md.
- * Alternative text was verified against the four original graphics during
- * Step 10.9. No prices, offers, or dietary claims are included in data fields.
+ * Visible pricing ($11.99 noodle dishes, $4 Burmese Tea) and brunch wording
+ * were explicitly confirmed by the project owner in Step 10.15A.5 and are
+ * reflected in each card's accessible alternative text.
  */
 
 import specialMohinga from '../assets/images/specials/special-mohinga.webp'
@@ -19,7 +20,7 @@ export const houseSpecials = [
     width: 2160,
     height: 2700,
     aspectRatio: '4 / 5',
-    alt: "Mohinga — Myanmar's classic fish noodle soup with rice noodles, fish broth, and Burmese flavors at Burmese Harp",
+    alt: "Mohinga — Myanmar's classic fish noodle soup with rice noodles and fish broth, $11.99.",
     altVerificationPending: false,
   },
   {
@@ -29,7 +30,7 @@ export const houseSpecials = [
     width: 2160,
     height: 2700,
     aspectRatio: '4 / 5',
-    alt: 'Nan Gyi Thoke — thick rice noodles with rich, savory Burmese flavors, shown with a cup of Burmese Tea at Burmese Harp',
+    alt: 'A Taste of Burmese Brunch. Nan Gyi Thoke, thick rice noodles with rich, savory Burmese flavors, $11.99. Burmese Tea, $4.',
     altVerificationPending: false,
   },
   {
@@ -39,7 +40,7 @@ export const houseSpecials = [
     width: 2160,
     height: 2700,
     aspectRatio: '4 / 5',
-    alt: 'Rainbow Noodle Salad — tangy, savory noodle salad full of texture, shown with a cup of Burmese Tea at Burmese Harp',
+    alt: 'Rainbow Noodle Salad — tangy, savory and full of texture, $11.99. Burmese Tea, $4.',
     altVerificationPending: false,
   },
   {
@@ -49,7 +50,7 @@ export const houseSpecials = [
     width: 2160,
     height: 2700,
     aspectRatio: '4 / 5',
-    alt: 'Coconut Noodle Soup — rich, creamy, comforting noodle soup, shown with a cup of Burmese Tea at Burmese Harp',
+    alt: 'A Cozy Burmese Brunch. Rich, creamy and comforting Coconut Noodle Soup, $11.99. Burmese Tea, $4.',
     altVerificationPending: false,
   },
 ]

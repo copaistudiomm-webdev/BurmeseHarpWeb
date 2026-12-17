@@ -46,7 +46,7 @@ export function MediaFeaturesSection() {
                     href={press.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 transition-opacity duration-200 hover:opacity-80 motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-[1.03]"
+                    className="inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 transition-opacity duration-200 ease-out hover:opacity-80 motion-safe:transition-[opacity,transform,scale] motion-safe:hover:scale-[1.03]"
                   >
                     <img
                       src={press.logo}

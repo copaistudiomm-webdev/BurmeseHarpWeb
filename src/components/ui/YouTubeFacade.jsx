@@ -71,7 +71,7 @@ export function YouTubeFacade({
               height={thumbnailHeight}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+              className="h-full w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
             />
 
             <span
@@ -83,7 +83,7 @@ export function YouTubeFacade({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-candlelight-gold bg-espresso/85 text-light-primary shadow-lg transition-colors duration-200 group-hover:bg-lacquer-burgundy motion-safe:transition-transform motion-safe:group-hover:scale-105 sm:h-16 sm:w-16">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-candlelight-gold bg-espresso/85 text-light-primary shadow-lg transition-colors duration-200 ease-out group-hover:bg-lacquer-burgundy motion-safe:transition-[color,background-color,border-color,transform,scale] motion-safe:group-hover:scale-105 sm:h-16 sm:w-16">
                 <PlayIcon className="ml-0.5 h-6 w-6 sm:h-7 sm:w-7" />
               </span>
             </span>
