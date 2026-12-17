@@ -775,11 +775,12 @@ All **36 approved production assets** are imported into `src/assets/` and `publi
   - **Known Performance Limitations:** Simulated Largest Contentful Paint (LCP) measured at `38.26s` (Mobile) and `6.24s` (Desktop), driven primarily by preserving original uncompressed/lossless assets.
   - **Known Accessibility Limitations:** Lighthouse Accessibility `100 / 100` is an automated baseline only; **full manual WCAG 2.2 AA compliance (including text-heavy promotional graphics) and Menu PDF accessibility have not been established**.
 
+- [x] **Privacy Policy Effective Date & Hosting Wording (Step 11):** Added the New York launch effective date (`December 17, 2026`) and active GitHub Pages hosting wording to `privacy/index.html`.
+- [x] **GitHub Actions Deployment Workflow Prepared (Step 11):** Created `.github/workflows/deploy.yml` (targeting `main` pushes and manual `workflow_dispatch`, using Node.js `26.13.0`, `npm ci`, `npm run build`, and official GitHub Pages deployment actions). The project owner has authorized proceeding directly to GitHub Pages deployment while commercial hosting eligibility remains unconfirmed. *(The website has not been deployed yet; `robots.txt` remains deferred until host-root control exists.)*
+
 #### Remaining Pre-Deployment Requirements
 
-- [ ] **Privacy Policy Effective Date:** Add the launch-approved effective date to `privacy/index.html` at launch (and update hosting-specific privacy disclosures if the hosting provider changes).
-- [ ] **Hosting Eligibility & Deployment Configuration:** Confirm GitHub Pages commercial hosting eligibility for a restaurant website (or select an alternative static hosting provider); configure deployment pipeline, custom domain/DNS (if applicable), and authoritative host-root `robots.txt` when host-root control exists.
-- [ ] **Live Deployment Verification:** Verify all routes, bundled assets, icons, Menu PDF, and metadata on the live public URL after deployment.
+- [ ] **GitHub Pages Activation & Live Deployment Verification:** Enable GitHub Pages (`GitHub Actions` source), push/deploy to `https://copaistudiomm-webdev.github.io/BurmeseHarpWeb/`, and verify all routes, bundled assets, icons, Menu PDF, and metadata on the live public URL. *(GitHub Pages commercial hosting eligibility remains unconfirmed by owner decision; update hosting disclosures if a different host is adopted later.)*
 
 #### Post-Launch Deferred Optimizations & Refinements (Owner Decision)
 

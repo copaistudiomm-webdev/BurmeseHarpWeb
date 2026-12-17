@@ -78,6 +78,9 @@ Because the project is currently configured with Vite `base: '/BurmeseHarpWeb/'`
 
 ```text
 BurmeseHarpWeb/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                  # GitHub Actions workflow for GitHub Pages deployment
 ├── index.html                          # Homepage Vite HTML entry
 ├── privacy/
 │   └── index.html                      # Standalone static Privacy Policy HTML entry
@@ -179,5 +182,5 @@ All **36 verified production assets** are cataloged in [ASSETS.md](./ASSETS.md).
 
 - **Lighthouse Automated Baseline (Mobile / Desktop):** Performance `74 / 76`, Accessibility `100 / 100`, Best Practices `100 / 100`, SEO `100 / 100`.
 - **Known Limitations:** Simulated Largest Contentful Paint (LCP) measured at `38.26s` (Mobile) and `6.24s` (Desktop); automated Lighthouse accessibility results do not establish full manual WCAG 2.2 AA compliance or Menu PDF accessibility.
-- **Outstanding Before Public Deployment:** Adding the launch-approved Privacy Policy effective date (current wording is owner-approved); confirming GitHub Pages commercial hosting eligibility or selecting an alternative static host (updating hosting disclosures if the provider changes); configuring deployment (with `robots.txt` deferred until host-root control exists); and completing live deployment verification.
+- **Outstanding Before Public Deployment:** Enabling GitHub Pages (`GitHub Actions` source) in repository settings, pushing/running `.github/workflows/deploy.yml` (Node.js `26.13.0`), and completing live deployment verification. *(The website has not been deployed yet; the Privacy Policy effective date `December 17, 2026` is in place, and the project owner has authorized proceeding directly to GitHub Pages deployment while commercial hosting eligibility remains unconfirmed; `robots.txt` remains deferred until host-root control exists.)*
 - **Deferred Until After Launch (Owner Decision):** Hero preloading, logo optimization, responsive image derivatives, artwork compression, minor contrast refinements (`Order Now` focus outline and `BottomBrandBanner`), and optional `Restaurant` JSON-LD `image` selection.
