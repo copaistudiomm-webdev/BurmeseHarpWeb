@@ -1,7 +1,10 @@
 import { useRef, useState } from 'react'
 import { Navbar } from './components/layout/Navbar'
 import { AboutSection } from './components/sections/AboutSection'
+import { DecorativeTypographySection } from './components/sections/DecorativeTypographySection'
 import { HeroSection } from './components/sections/HeroSection'
+import { HouseSpecialsSection } from './components/sections/HouseSpecialsSection'
+import { MenuAndOrderSection } from './components/sections/MenuAndOrderSection'
 import { OrderingModal } from './components/ui/OrderingModal'
 import { SectionContainer } from './components/ui/SectionContainer'
 import { pageContent } from './data/pageContent'
@@ -35,29 +38,13 @@ function DevelopmentHomepagePreview({
 
         <AboutSection />
 
-        {/* Temporary dev-only anchor targets for #menu and #contact */}
+        <MenuAndOrderSection onOpenOrderingModal={onOpenOrderingModal} showDevPlaceholders />
 
-        <section
-          id="menu"
-          aria-labelledby="dev-menu-target"
-          className="scroll-mt-20 border-t border-border-sand bg-sand py-24 lg:scroll-mt-0"
-        >
-          <SectionContainer width="narrow" className="text-center">
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-terracotta">
-              Dev Anchor Target — #menu
-            </p>
-            <h2
-              id="dev-menu-target"
-              className="mt-2 font-serif text-3xl font-medium uppercase tracking-[0.08em] text-ink-primary"
-            >
-              Menu (Implemented in Step 10.7)
-            </h2>
-            <p className="mt-3 font-sans text-sm text-ink-secondary">
-              Temporary scroll and focus verification target for the &ldquo;Menu&rdquo; navigation
-              link.
-            </p>
-          </SectionContainer>
-        </section>
+        <DecorativeTypographySection />
+
+        <HouseSpecialsSection />
+
+        {/* Temporary dev-only anchor target for #contact */}
 
         <section
           id="contact"

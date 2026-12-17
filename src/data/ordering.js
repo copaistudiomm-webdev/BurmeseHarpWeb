@@ -27,14 +27,14 @@ export const orderingPlatforms = [
   {
     id: 'toast',
     name: 'Toast',
-    url: null,
-    verified: false,
+    url: 'https://toast.app/r/burmese-harp-8510-4th-avenue/order?utm_medium=redirect',
+    verified: true,
   },
   {
     id: 'fantuan',
     name: 'Fantuan',
-    url: null,
-    verified: false,
+    url: 'https://www.fantuanorder.com/store/burmese-harp/us-4857269',
+    verified: true,
   },
 ]
 
