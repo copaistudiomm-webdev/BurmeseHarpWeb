@@ -1,11 +1,242 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+/* ==========================================================================
+   Self-Hosted WOFF2 Font Declarations (SIL OFL 1.1)
+   Licenses preserved in public/licenses/cormorant-garamond/OFL.txt
+   and public/licenses/montserrat/OFL.txt
+   ========================================================================== */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond/CormorantGaramond-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond/CormorantGaramond-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond/CormorantGaramond-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond/CormorantGaramond-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./assets/fonts/cormorant-garamond/CormorantGaramond-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("./assets/fonts/montserrat/Montserrat-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("./assets/fonts/montserrat/Montserrat-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("./assets/fonts/montserrat/Montserrat-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("./assets/fonts/montserrat/Montserrat-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Tailwind CSS v4 Design Tokens (Owner-Approved DESIGN.md)
+   ========================================================================== */
+
+@theme {
+  /* Core Surface Colors */
+  --color-parchment: #faf6f0;
+  --color-sand: #ece3d2;
+  --color-rose-tint: #ecdbd2;
+  --color-video-frame: #f5efe6;
+  --color-pill-cream: #e7dec9;
+  --color-pill-cream-hover: #ded1b5;
+  --color-espresso: #2b110e;
+
+  /* Core Brand & Accent Colors */
+  --color-lacquer-burgundy: #6e201e;
+  --color-deep-wine: #4a0a0d;
+  --color-ochre-gold: #9b7243;
+  --color-terracotta: #a2482e;
+  --color-candlelight-gold: #e8c48e;
+  --color-champagne: #f9e2c0;
+
+  /* Supporting Structural, Medallion & Interactive Colors */
+  --color-lacquer-border: #581715;
+  --color-ochre-border: #835f35;
+  --color-ochre-accessible: #6b4c26;
+  --color-mahogany-center: #54221d;
+  --color-mahogany-outer: #351411;
+  --color-medallion-bg: #421614;
+  --color-medallion-ring: #c89b66;
+  --color-selection-bg: #732521;
+  --color-nav-hover: #fde68a;
+  --color-cta-cream-ink: #fef3c7;
+
+  /* Consolidated Ink & Text Colors */
+  --color-ink-primary: #2c2421;
+  --color-ink-secondary: #44403c;
+  --color-ink-editorial: #5a3f33;
+  --color-ink-pill: #4a1e1a;
+  --color-light-primary: #fdf9f2;
+  --color-light-nav: #e7e5e4;
+  --color-light-body: #e0cebc;
+  --color-light-muted: #c8b29e;
+
+  /* Border & Hairline Colors */
+  --color-border-parchment: #ece2d0;
+  --color-border-sand: #dfd3be;
+  --color-border-rose: #dfcdc4;
+  --color-rule-rose: #c5b0a4;
+  --color-border-video: #d5c2aa;
+  --color-border-espresso: #401915;
+
+  /* Typography Families */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii & Shadows */
+  --radius-card-poster: 0.75rem;
+  --radius-pill: 9999px;
+  --shadow-cartouche: 0 8px 18px rgba(35, 10, 10, 0.16);
+}
+
+/* ==========================================================================
+   Composite Gradients & Adaptive Focus Tokens
+   Note: Hero and Bottom Banner scrim opacities are initial baselines and
+   require contrast verification over real photography during Steps 10.5/10.12.
+   ========================================================================== */
+
+:root {
+  --gradient-reviews-bg: radial-gradient(circle at 50% 30%, #54221d 0%, #351411 100%);
+  --gradient-hero-scrim: linear-gradient(
+    180deg,
+    rgba(43, 17, 14, 0.56) 0%,
+    rgba(43, 17, 14, 0.48) 48%,
+    rgba(43, 17, 14, 0.72) 100%
+  );
+  --gradient-banner-scrim: linear-gradient(
+    180deg,
+    rgba(43, 17, 14, 0.48) 0%,
+    rgba(43, 17, 14, 0.62) 100%
+  );
+  --gradient-menu-card-fade: linear-gradient(
+    to top,
+    #6e201e 0%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  --gradient-order-card-fade: linear-gradient(
+    to top,
+    #9b7243 0%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+
+  --focus-ring-light: var(--color-lacquer-burgundy);
+  --focus-ring-dark: var(--color-candlelight-gold);
+  --focus-ring-color: var(--focus-ring-light);
+}
+
+/* ==========================================================================
+   Global Base Styles & Accessibility Defaults
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-parchment);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    font-synthesis-style: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-surface="dark"] {
+    --focus-ring-color: var(--focus-ring-dark);
+  }
+
+  [data-surface="light"] {
+    --focus-ring-color: var(--focus-ring-light);
+  }
+
+  ::selection {
+    background-color: var(--color-selection-bg);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  .ordering-dialog::backdrop {
+    background-color: rgba(43, 17, 14, 0.72);
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* ==========================================================================
+   Reduced-Motion Baseline
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
