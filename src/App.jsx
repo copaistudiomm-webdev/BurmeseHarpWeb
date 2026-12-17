@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react'
+import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { AboutSection } from './components/sections/AboutSection'
 import { DecorativeTypographySection } from './components/sections/DecorativeTypographySection'
 import { HeroSection } from './components/sections/HeroSection'
 import { HouseSpecialsSection } from './components/sections/HouseSpecialsSection'
+import { MediaFeaturesSection } from './components/sections/MediaFeaturesSection'
 import { MenuAndOrderSection } from './components/sections/MenuAndOrderSection'
+import { TestimonialsSection } from './components/sections/TestimonialsSection'
 import { OrderingModal } from './components/ui/OrderingModal'
-import { SectionContainer } from './components/ui/SectionContainer'
 import { pageContent } from './data/pageContent'
 import { restaurantInfo } from './data/restaurant'
 
@@ -44,31 +46,12 @@ function DevelopmentHomepagePreview({
 
         <HouseSpecialsSection />
 
-        {/* Temporary dev-only anchor target for #contact */}
+        <MediaFeaturesSection />
 
-        <section
-          id="contact"
-          aria-labelledby="dev-contact-target"
-          data-surface="dark"
-          className="scroll-mt-20 border-t border-mahogany-center bg-espresso py-24 text-light-body lg:scroll-mt-0"
-        >
-          <SectionContainer width="narrow" className="text-center">
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-candlelight-gold">
-              Dev Anchor Target — #contact
-            </p>
-            <h2
-              id="dev-contact-target"
-              className="mt-2 font-serif text-3xl font-medium uppercase tracking-[0.08em] text-champagne"
-            >
-              Visit Us (Implemented in Step 10.12)
-            </h2>
-            <p className="mt-3 font-sans text-sm text-light-body">
-              Temporary scroll and focus verification target for the &ldquo;Visit Us&rdquo;
-              navigation link.
-            </p>
-          </SectionContainer>
-        </section>
+        <TestimonialsSection />
       </main>
+
+      <Footer onOpenOrderingModal={onOpenOrderingModal} />
     </div>
   )
 }

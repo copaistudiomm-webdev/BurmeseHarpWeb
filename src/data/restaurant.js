@@ -1,9 +1,8 @@
 /**
  * Centralized business identity and contact information for Burmese Harp.
  *
- * Confirmed facts are stored directly. Public-facing contact, address, hours,
- * and directions fields remain `null` with `verified: false` until explicitly
- * confirmed by the restaurant owner so unverified details are never published.
+ * Address, telephone, opening hours, kitchen closing time, walk-in policy, and
+ * directions URL reflect owner-confirmed values (America/New_York local time).
  */
 
 export const restaurantInfo = {
@@ -12,39 +11,47 @@ export const restaurantInfo = {
   neighborhood: 'Bay Ridge, Brooklyn, New York',
   shortLocation: 'Bay Ridge, Brooklyn',
   address: {
-    verified: false,
-    street: null,
-    city: null,
-    state: null,
-    postalCode: null,
-    formattedLines: [],
+    verified: true,
+    street: '8510 4th Avenue',
+    city: 'Brooklyn',
+    state: 'NY',
+    postalCode: '11209',
+    country: 'USA',
+    formattedLines: ['8510 4th Avenue', 'Brooklyn, NY 11209'],
   },
   phone: {
-    verified: false,
-    display: null,
-    href: null,
+    verified: true,
+    display: '(347) 517-4225',
+    href: 'tel:+13475174225',
   },
   hours: {
-    verified: false,
-    // Structured schedule entries (e.g. { id, days, timeRange }) populated upon confirmation.
+    verified: true,
+    timeZone: 'America/New_York',
     // Live "Open Now" status logic is intentionally excluded from v1.
-    schedule: [],
-    kitchenClosingTime: null,
-    walkInPolicy: null,
+    schedule: [
+      {
+        id: 'daily',
+        days: 'Monday – Sunday',
+        timeRange: '11:30 AM – 8:30 PM',
+      },
+    ],
+    kitchenClosingTime: '8:00 PM',
+    kitchenNote: 'Kitchen closes at 8:00 PM',
+    walkInPolicy: 'Walk-ins welcome',
   },
   directions: {
-    verified: false,
+    verified: true,
     label: 'Get Directions',
-    url: null,
+    url: 'https://www.google.com/maps/dir/?api=1&destination=8510%204th%20Avenue%2C%20Brooklyn%2C%20NY%2011209%2C%20USA',
   },
   copyright: {
     owner: 'Burmese Harp',
-    year: new Date().getFullYear(),
   },
 }
 
 export function getCopyrightText() {
-  return `Copyright © ${restaurantInfo.copyright.year} ${restaurantInfo.copyright.owner}`
+  const currentYear = new Date().getFullYear()
+  return `© ${currentYear} ${restaurantInfo.copyright.owner}. All rights reserved.`
 }
 
 export function hasConfirmedAddress() {

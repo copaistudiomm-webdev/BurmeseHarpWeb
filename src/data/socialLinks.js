@@ -1,9 +1,7 @@
 /**
- * Social media profile destinations for Burmese Harp.
+ * Owner-confirmed social media profile destinations for Burmese Harp.
  *
- * Official Facebook and Instagram URLs remain pending owner confirmation.
- * Components must omit unavailable social links in production rather than
- * rendering dead `#` anchors or non-functional links.
+ * Consumed centrally by SocialLinks in both Navbar and Footer.
  */
 
 export const socialLinks = [
@@ -11,15 +9,15 @@ export const socialLinks = [
     id: 'facebook',
     name: 'Facebook',
     ariaLabel: 'Burmese Harp on Facebook',
-    url: null,
-    verified: false,
+    url: 'https://www.facebook.com/profile.php?id=61562890561327',
+    verified: true,
   },
   {
     id: 'instagram',
     name: 'Instagram',
     ariaLabel: 'Burmese Harp on Instagram',
-    url: null,
-    verified: false,
+    url: 'https://www.instagram.com/burmese.harp.brooklyn/',
+    verified: true,
   },
 ]
 
